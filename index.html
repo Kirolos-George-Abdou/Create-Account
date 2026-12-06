@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="intro">
+      <p class="badge">Student ID <span id="student-id">2403242670</span></p>
+      <h1>Create your account</h1>
+      <p class="lead">Hover over any field to see exactly what it needs.</p>
+    </header>
+
+    <form id="regForm" class="card" novalidate>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="fullName">Full name</label>
+        </div>
+        <div class="control">
+          <svg class="icon lead-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Kirolos George Abdou" autocomplete="name" aria-describedby="fullName-hint fullName-error">
+          <div class="hint" id="fullName-hint" role="tooltip">
+            <p class="hint-title">Full name</p>
+            <div class="rules">
+              <span class="rule" data-rule="len">At least 3 characters</span>
+              <span class="rule" data-rule="chars">Letters and spaces only</span>
+            </div>
+            <p class="hint-note">No numbers or symbols, e.g. Kirolos George Abdou</p>
+          </div>
+        </div>
+        <p class="error" id="fullName-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="email">Email address</label>
+        </div>
+        <div class="control">
+          <svg class="icon lead-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input type="email" id="email" name="email" placeholder="name@domain.com" autocomplete="email" aria-describedby="email-hint email-error">
+          <div class="hint" id="email-hint" role="tooltip">
+            <p class="hint-title">Email address</p>
+            <div class="rules">
+              <span class="rule" data-rule="at">Exactly one @ and no spaces</span>
+              <span class="rule" data-rule="dot">A dot after the @</span>
+            </div>
+            <p class="hint-note">Example: kirolos@mail.com</p>
+          </div>
+        </div>
+        <p class="error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="password">Password</label>
+          <span class="strength-box" id="strengthBox" data-tone="none">
+            <span class="meter" id="meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="strength" class="strength-text" aria-live="polite"></span>
+          </span>
+        </div>
+        <div class="control">
+          <svg class="icon lead-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" aria-describedby="password-hint password-error">
+          <button type="button" id="togglePassword" class="btn icon-btn" aria-label="Show password" aria-pressed="false">
+            <svg class="icon icon-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon icon-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19C5.6 19 2 12 2 12a18 18 0 0 1 4.1-5.1"/><path d="M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="M14.1 14.1A3 3 0 1 1 9.9 9.9"/><path d="m2 2 20 20"/></svg>
+          </button>
+          <div class="hint" id="password-hint" role="tooltip">
+            <p class="hint-title">Make it strong</p>
+            <div class="rules">
+              <span class="rule" data-rule="len">At least 8 characters</span>
+              <span class="rule" data-rule="upper">One uppercase letter</span>
+              <span class="rule" data-rule="digit">One number</span>
+              <span class="rule bonus" data-rule="special">Bonus: a special character (!@#$)</span>
+            </div>
+            <p class="hint-warn" id="password-warn" hidden></p>
+            <p class="hint-note">Tip: hold the eye button to peek, release to hide.</p>
+          </div>
+        </div>
+        <p class="error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="confirmPassword">Confirm password</label>
+        </div>
+        <div class="control">
+          <svg class="icon lead-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" autocomplete="new-password" aria-describedby="confirmPassword-hint confirmPassword-error">
+          <div class="hint" id="confirmPassword-hint" role="tooltip">
+            <p class="hint-title">Confirm password</p>
+            <div class="rules">
+              <span class="rule" data-rule="match">Matches your password exactly</span>
+            </div>
+          </div>
+        </div>
+        <p class="error" id="confirmPassword-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field field-terms">
+        <div class="terms-row">
+          <input type="checkbox" id="terms" name="terms">
+          <label for="terms">I agree to the terms and conditions</label>
+        </div>
+        <p class="error" id="terms-error" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary"><span>Register</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      <p id="success" class="success" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="card users-card" aria-labelledby="users-title">
+      <h2 id="users-title">Registered users <span id="count" class="count">0</span></h2>
+      <p id="emptyNote" class="empty">No one has registered yet. Your first sign-up will show up here.</p>
+      <ul id="users" class="users"></ul>
+    </section>
+  </main>
+</body>
+</html>
